@@ -1,1 +1,0 @@
-# SD_2025_Template
