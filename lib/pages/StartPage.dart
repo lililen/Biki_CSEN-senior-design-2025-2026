@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'TeacherLogin.dart';
 import 'ClassLogin.dart';
 import 'IndependentLogin.dart';
+import 'package:flutter_app/activities/flashcards.dart';
 
 class StartPage extends StatefulWidget {
   @override
@@ -102,6 +103,33 @@ class _StartPageState extends State<StartPage> {
                     fontSize: 20,
                     color: Colors.black,
                   ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 20), // Spacing after Student button
+            OutlinedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const Flashcards()),
+                );
+              },
+              style: OutlinedButton.styleFrom(
+                backgroundColor: const Color(0xFFFFEDB2),
+                side: const BorderSide(color: Colors.black),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 32,
+                  vertical: 16,
+                ),
+              ),
+              child: const Text(
+                'Flashcards',
+                style: TextStyle(
+                  fontSize: 20,
+                  color: Colors.black,
                 ),
               ),
             ),
