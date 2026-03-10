@@ -4,7 +4,7 @@ import 'question_class.dart';
 class QuestionWidget extends StatelessWidget {
   final Question question;
 
-  const QuestionWidget({Key? key, required this.question}) : super(key: key);
+  const QuestionWidget({super.key, required this.question});
 
   @override
   Widget build(BuildContext context) {

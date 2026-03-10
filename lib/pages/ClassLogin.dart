@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 class ClassLogin extends StatefulWidget {
+  const ClassLogin({super.key});
+
   @override
   _ClassLoginState createState() => _ClassLoginState();
 }
@@ -14,6 +16,7 @@ class _ClassLoginState extends State<ClassLogin> {
     _passwordController.dispose();
     super.dispose();
   }
+  @override
   Widget build(BuildContext context){
     return Scaffold(
       appBar: AppBar(
@@ -25,7 +28,7 @@ class _ClassLoginState extends State<ClassLogin> {
         child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Container(
+              SizedBox(
                 width: 300,
                 child: TextField(
                   controller: _usernameController,
@@ -37,7 +40,7 @@ class _ClassLoginState extends State<ClassLogin> {
               ),
               SizedBox(height: 20),
 
-              Container(
+              SizedBox(
                 width: 300,
                 child: TextField(
                   controller: _passwordController,

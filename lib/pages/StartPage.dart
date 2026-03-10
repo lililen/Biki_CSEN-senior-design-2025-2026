@@ -5,6 +5,8 @@ import 'IndependentLogin.dart';
 import 'package:flutter_app/activities/flashcards.dart';
 
 class StartPage extends StatefulWidget {
+  const StartPage({super.key});
+
   @override
   _StartPageState createState() => _StartPageState();
 }

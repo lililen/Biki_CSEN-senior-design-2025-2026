@@ -16,6 +16,8 @@ FlutterTts flutterTts = FlutterTts();
 enum TtsState { playing, stopped }
 
 class DragGame2 extends StatefulWidget {
+  const DragGame2({super.key});
+
   @override
   _DragGame2State createState() => _DragGame2State();
 }
@@ -63,7 +65,7 @@ class _DragGame2State extends State<DragGame2> {
       body: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
-          Container(
+          SizedBox(
             height: 150,
             child: Image.asset(currentQuestion.main_img),
           ),
@@ -115,7 +117,7 @@ class _DragGame2State extends State<DragGame2> {
                       ),
                     );
                   },
-                  onAccept: (receivedAnswer) async {
+                  onAcceptWithDetails: (receivedAnswer) async {
                     setState(() {
                       draggedAnswer = receivedAnswer; // Store the dragged answer
                     });
