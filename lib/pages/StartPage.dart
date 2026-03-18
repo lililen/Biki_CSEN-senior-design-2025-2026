@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'TeacherLogin.dart';
 import 'ClassLogin.dart';
 import 'IndependentLogin.dart';
+import '../activities/flashcard_page.dart';
 
 class StartPage extends StatefulWidget {
   @override
@@ -17,6 +18,11 @@ class _StartPageState extends State<StartPage> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+            Image.asset(
+              'assets/images/biki.png',
+              width: 180, 
+            ),
+            const SizedBox(height: 20),
             Text(
               'Are you a...',
               style: TextStyle(
@@ -105,9 +111,37 @@ class _StartPageState extends State<StartPage> {
                 ),
               ),
             ),
+ const SizedBox(height: 20),
+            OutlinedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => FlashcardPage()),
+                );
+              },
+              style: OutlinedButton.styleFrom(
+                backgroundColor: const Color(0xFFFFEDB2),
+                side: const BorderSide(color: Colors.black),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 32,
+                  vertical: 16,
+                ),
+              ),
+              child: const Text(
+                'Play Flashcards',
+                style: TextStyle(
+                  fontSize: 20,
+                  color: Colors.black,
+                ),
+              ),
+            ),
           ],
-        ), 
+        ),
       ),
     );
   }
 }
+        

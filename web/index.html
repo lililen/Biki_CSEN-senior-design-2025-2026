@@ -31,6 +31,28 @@
 
   <title>flutter_app</title>
   <link rel="manifest" href="manifest.json">
+  <!--for flashcard_page.dart -->
+  <script>
+    function speakText(text) {
+      const utterance = new SpeechSynthesisUtterance(text);
+      window.speechSynthesis.speak(utterance);
+    }
+    function startListening(callbackName) {
+      const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+      recognition.lang = 'en-US';
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        window[callbackName](transcript);
+      };
+      recognition.onerror = (event) => {
+        console.error('Speech error:', event.error);
+        window[callbackName]('');
+      };
+      recognition.start();
+    }
+  </script>
 </head>
 <body>
   <script src="flutter_bootstrap.js" async></script>
