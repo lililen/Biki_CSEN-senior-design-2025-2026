@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'TeacherLogin.dart';
 import 'ClassLogin.dart';
 import 'IndependentLogin.dart';
-import 'package:flutter_app/activities/flashcards.dart';
+import '../activities/flashcard_page.dart';
 
 class StartPage extends StatefulWidget {
   const StartPage({super.key});
@@ -20,6 +20,11 @@ class _StartPageState extends State<StartPage> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+            Image.asset(
+              'assets/images/biki.png',
+              width: 180, 
+            ),
+            const SizedBox(height: 20),
             Text(
               'Are you a...',
               style: TextStyle(
@@ -108,12 +113,12 @@ class _StartPageState extends State<StartPage> {
                 ),
               ),
             ),
-            const SizedBox(height: 20), // Spacing after Student button
+ const SizedBox(height: 20),
             OutlinedButton(
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => const Flashcards()),
+                  MaterialPageRoute(builder: (context) => FlashcardPage()),
                 );
               },
               style: OutlinedButton.styleFrom(
@@ -129,6 +134,7 @@ class _StartPageState extends State<StartPage> {
               ),
               child: const Text(
                 'Flashcards',
+                'Play Flashcards',
                 style: TextStyle(
                   fontSize: 20,
                   color: Colors.black,
@@ -136,8 +142,9 @@ class _StartPageState extends State<StartPage> {
               ),
             ),
           ],
-        ), 
+        ),
       ),
     );
   }
 }
+        
