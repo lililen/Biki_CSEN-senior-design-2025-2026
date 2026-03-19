@@ -5,6 +5,8 @@ import 'IndependentLogin.dart';
 import '../activities/flashcard_page.dart';
 
 class StartPage extends StatefulWidget {
+  const StartPage({super.key});
+
   @override
   _StartPageState createState() => _StartPageState();
 }
@@ -131,6 +133,7 @@ class _StartPageState extends State<StartPage> {
                 ),
               ),
               child: const Text(
+                'Flashcards',
                 'Play Flashcards',
                 style: TextStyle(
                   fontSize: 20,
