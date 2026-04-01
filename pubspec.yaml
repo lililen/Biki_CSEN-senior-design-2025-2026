@@ -59,9 +59,56 @@ flutter:
   uses-material-design: true
 
   # To add assets to your application, add an assets section, like this:
-  # assets:
-  #   - images/a_dot_burr.jpeg
-  #   - images/a_dot_ham.jpeg
+  assets:
+     - assets/images/biki.png
+     - assets/images/englishButton.png
+     - assets/images/spanishButton.png
+     - assets/images/speakButton.png
+     - assets/images/BackButton.png
+     - assets/images/biki.png
+     - assets/images/bouquet.png
+     - assets/images/butterfly.png
+     - assets/images/caterpillar.png
+     - assets/images/comparisons-01.png
+     - assets/images/comparisons-02.png
+     - assets/images/comparisons-03.png
+     - assets/images/comparisons-04.png
+     - assets/images/comparisons-05.png
+     - assets/images/comparisons-06.png
+     - assets/images/contextAbove.png
+     - assets/images/contextBehind.png
+     - assets/images/contextBigger.png
+     - assets/images/contextHeavier.png
+     - assets/images/contextLonger.png
+     - assets/images/flower1.png
+     - assets/images/ladybug.png
+     - assets/images/rock.png
+     - assets/images/short_flower.png
+     - assets/images/snail.png
+     - assets/images/tall_flower.png
+     - assets/images/vocab_above.png
+     - assets/images/vocab_bigger.png
+     - assets/images/vocab_close.png
+     - assets/images/vocab_far.png
+     - assets/images/vocab_heavier.png
+     - assets/images/vocab_infront.png
+     - assets/images/vocab_inside.png
+     - assets/images/vocab_left.png
+     - assets/images/vocab_less.png
+     - assets/images/vocab_lighter.png
+     - assets/images/vocab_longer.png
+     - assets/images/vocab_more.png
+     - assets/images/vocab_near.png
+     - assets/images/vocab_outside.png
+     - assets/images/vocab_right.png
+     - assets/images/vocab_same.png
+     - assets/images/vocab_shorter.png
+     - assets/images/vocab_smaller.png
+     - assets/images/vocab_taller.png
+     - assets/images/vocab_under.png
+     - assets/images/wheelbarrow.png
+     - assets/images/whole_pic.png
+     - assets/images/homeButton.png
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
@@ -76,8 +123,10 @@ flutter:
   # example:
   # fonts:
   #   - family: Schyler
-  #     fonts:
-  #       - asset: fonts/Schyler-Regular.ttf
+  fonts:
+    - family: Bukukoo
+      fonts:
+        - asset: assets/fonts/Bukukoo.ttf
   #       - asset: fonts/Schyler-Italic.ttf
   #         style: italic
   #   - family: Trajan Pro

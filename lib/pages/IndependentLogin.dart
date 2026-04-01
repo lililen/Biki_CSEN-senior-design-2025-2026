@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'HomePage.dart';
 
 class IndependentLogin extends StatefulWidget {
   const IndependentLogin({super.key});
@@ -56,7 +57,11 @@ class _IndependentLoginState extends State<IndependentLogin> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('Loading...')),
         );
-        Navigator.pushReplacementNamed(context, '/home');
+        Navigator.pushReplacement(context, 
+          MaterialPageRoute(
+            builder: (context) => homePage(),
+          ),
+        );
       }
       else{
         ScaffoldMessenger.of(context).showSnackBar(
