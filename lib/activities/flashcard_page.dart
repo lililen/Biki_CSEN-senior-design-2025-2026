@@ -10,7 +10,7 @@ class FlashcardPage extends StatefulWidget {
 
 class _FlashcardPageState extends State<FlashcardPage> {
   final TextEditingController controller = TextEditingController(
-    text: ["Example: ", "plus", "minus", "circle", "add", "subtraction"].join("\n"),
+    text: ["above", "add", "addend", "alike", "attribute", "behind", "below", "beside", "between", "bigger", "by", "category", "circle", "classify", "compare", "compose", "cone", "count", "count back", "count on", "cube", "curve", "curved surface", "cylinder", "data", "decompose", "difference", "different", "digit", "equal", "equation", "expression", "fewer", "five frame", "first", "flat", "flat surface", "graph", "greater than", "heavier", "height", "hexagon", "in front of", "larger", "length", "less", "less than", "lighter", "longer", "make ten", "match", "minus", "more", "next to", "number", "number pair", "numeral", "object", "plus", "quantity", "rectangle", "row", "same", "shorter", "side", "size", "smaller", "solid", "sort", "sphere", "square", "subtract", "sum", "take away", "taller", "ten", "ten frame", "three-dimensional", "triangle", "two-dimensional", "vertex", "weight", "zero"].join("\n"),
   );
 
   List<_WordItem> queue = [];
