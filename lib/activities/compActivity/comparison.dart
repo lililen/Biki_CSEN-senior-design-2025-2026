@@ -3,8 +3,8 @@ import 'dart:math';
 import 'comp_qlist.dart';
 import 'comp_qclass.dart';
 import '../../pages/HomePage.dart';
+import '../../buttons/buttons.dart';
 
-//import 'package:flutter_tts/flutter_tts.dart';
 //import 'package:flutter/foundation.dart' show kIsWeb;
 import 'dart:js' as js;
 //import 'package:flutter/material.dart';
@@ -34,9 +34,6 @@ class _ComparisonState extends State<Comparison>{
     shuffledQs = List<Question>.from(questions)..shuffle();
     currentQ = shuffledQs[0];
     currentQIndex = 0;
-    //currentQ = questions[Random().nextInt(questions.length)];
-    //flutterTts.setSpeechRate(0.6);
-    //flutterTts.setPitch(1.0);
   }
 
   void speakQ() async{
@@ -125,7 +122,7 @@ class _ComparisonState extends State<Comparison>{
     setState((){
       if (currentQIndex + 1 >= shuffledQs.length){
         _gameCompleted = true;
-        Future.delayed(Duration(seconds: 3), (){
+        Future.delayed(Duration(seconds: 2), (){
           Navigator.pushReplacement(
             context,
             MaterialPageRoute(builder: (context) => homePage()),
@@ -156,20 +153,25 @@ class _ComparisonState extends State<Comparison>{
             _isGreen = false;
           });
         });
-        Future.delayed(Duration(seconds: 3), (){
+        nextQuestion();
+        /*Future.delayed(Duration(seconds: 2), (){
           nextQuestion();
-        });
+        });*/
       }
       else{
-        score--;
+        //score--;
         setState((){
           _isRed = true;
         });
-        Future.delayed(Duration(seconds: 3), (){
+        Future.delayed(Duration(seconds: 2), (){
           setState((){
             _isRed = false;
           });
         });
+        /*Future.delayed(Duration(seconds: 2), (){
+          nextQuestion();
+        });*/
+        nextQuestion();
       }
     }
   }
@@ -191,8 +193,8 @@ class _ComparisonState extends State<Comparison>{
                         padding: const EdgeInsets.only(bottom: 20),
                         child: Image.asset(
                           currentQ.contextImage!,
-                          width: 250,
-                          height: 250,
+                          width: 200,
+                          height: 200,
                         ),
                       ),
                     Row(
@@ -252,6 +254,7 @@ class _ComparisonState extends State<Comparison>{
                               }
                               leftDropped = newDropped;
                             });
+                            speakQ();
                           },
                           builder: (context, candidateData, rejectedData){
                             Color targetColor;
@@ -310,6 +313,7 @@ class _ComparisonState extends State<Comparison>{
                               }
                               rightDropped = newDropped;
                             });
+                            speakQ();
                           },
                           builder: (context, candidateData, rejectedData){
                             Color targetColor;
@@ -357,79 +361,24 @@ class _ComparisonState extends State<Comparison>{
                 ),
               ),
               SizedBox(height: 10),
-              Positioned(
-                bottom: 20,
-                right: 20,
-                child: ElevatedButton(
-                  onPressed: (){
-                    checkAnswer();
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFB6F189),
-                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                  child: const Text(
-                    'Submit',
-                    style: TextStyle(
-                      fontSize: 20,
-                      color: Colors.black,
-                      fontFamily: 'Bukukoo',
-                    ),
-                  ),
-                ),
-              ),
-              Positioned(
-                bottom: 20,
-                left: 20,
-                child: Row(
-                  children: [
-                    GestureDetector(
-                      onTap: (){
-                        Navigator.pushReplacement(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => homePage(),
-                          ),
-                        );
-                      },
-                      child: Image.asset(
-                        'assets/images/homeButton.png',
-                        width: 90,
-                        height: 90,
-                      ),
-                    ),
-                    SizedBox(width: 20),
-                    GestureDetector(
-                      onTap: (){
-                        speakQ();
-                      },
-                      child: Image.asset(
-                        'assets/images/speakButton.png',
-                        width: 90,
-                        height: 90,
-                      ),
-                    ),
-                    SizedBox(width: 20),
-                    GestureDetector(
-                      onTap: (){
-                        toggleLanguage();
-                      },
-                      child: Image.asset(
-                        isSpanish ? 'assets/images/spanishButton.png' : 'assets/images/englishButton.png',
-                        width: 90,
-                        height: 90,
-                      ),
-                    ),
-                  ],
-                ),
+
+              buttons(
+                onHome: (){
+                  Navigator.pushReplacement(
+                    context, 
+                    MaterialPageRoute(builder: (context) => homePage()),
+                  );
+                },
+                onSpeak: speakQ,
+                onToggleLanguage: toggleLanguage,
+                onSubmit: checkAnswer,
+                isSpanish: isSpanish,
+                progress: score / numQs,
               ),
               if (_gameCompleted)
                 //return MaterialApp(
                   Container(
-                      color: Colors.white.withOpacity(0.2),
+                      color: Colors.white.withOpacity(0.7),
                       child: Center(
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,

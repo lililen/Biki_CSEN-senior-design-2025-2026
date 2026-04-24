@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../activities/compActivity/comparison.dart';
+import '../activities/drag-game2/game2.dart';
 
 class homePage extends StatefulWidget { 
   @override _HomePageState createState() => _HomePageState(); 
@@ -123,7 +124,14 @@ class homePage extends StatefulWidget {
                   ), 
                   const Spacer(), 
                   OutlinedButton( 
-                    onPressed: () {}, 
+                    onPressed: () {
+                      Navigator.pushReplacement(
+                        context, 
+                        MaterialPageRoute(
+                          builder: (context) => DragGame2(),
+                        ),
+                      );
+                    }, 
                     style: OutlinedButton.styleFrom( 
                       backgroundColor: Color(0xFFFFEDB2), 
                       minimumSize: const Size(250, 250), 
@@ -132,7 +140,7 @@ class homePage extends StatefulWidget {
                       ), 
                     ), 
                     child: const Text( 
-                      'Listen', 
+                      'Drag and Drop 2', 
                       style: TextStyle( 
                         color: Colors.black, 
                         fontSize: 20 
