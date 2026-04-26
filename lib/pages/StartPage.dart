@@ -4,6 +4,7 @@ import 'ClassLogin.dart';
 import 'IndependentLogin.dart';
 import '../activities/flashcard_page.dart';
 import '../activities/flashcards.dart'; // The last import
+import '../activities/math_handwriting_page.dart'; // The last import
 
 class StartPage extends StatefulWidget {
   const StartPage({super.key});
@@ -113,6 +114,15 @@ class _StartPageState extends State<StartPage> {
                     MaterialPageRoute(builder: (context) => const Flashcards()),
                   );
                 },
+              ),
+              // 6. Math Writing Button
+              _buildMenuButton(
+                context,
+                label: 'Math Activity',
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const MathHandwritingPage()),
+                ),
               ),
             ],
           ),
