@@ -113,6 +113,63 @@ flutter:
      - assets/images/wheelbarrow.png
      - assets/images/whole_pic.png
      - assets/images/homeButton.png
+     - assets/images/shapes-2D.png
+     - assets/images/shapes-3D.png
+     - assets/images/shapes-circle.png
+     - assets/images/shapes-cone.png
+     - assets/images/shapes-cube.png
+     - assets/images/shapes-curve.png
+     - assets/images/shapes-cylinder.png
+     - assets/images/shapes-hexagon.png
+     - assets/images/shapes-rectangle.png
+     - assets/images/shapes-sphere.png
+     - assets/images/shapes-square.png
+     - assets/images/shapes-triangle.png
+     - assets/images/prepositions-above.png
+     - assets/images/prepositions-behind.png
+     - assets/images/prepositions-below.png
+     - assets/images/prepositions-beside.png
+     - assets/images/prepositions-between.png
+     - assets/images/prepositions-by.png
+     - assets/images/prepositions-infront.png
+     - assets/images/prepositions-inside.png
+     - assets/images/prepositions-left.png
+     - assets/images/prepositions-outside.png
+     - assets/images/prepositions-right.png
+     - assets/images/prepositions-under.png
+     - assets/images/numbers-00.png
+     - assets/images/numbers-01.png
+     - assets/images/numbers-02.png
+     - assets/images/numbers-03.png
+     - assets/images/numbers-04.png
+     - assets/images/numbers-05.png
+     - assets/images/numbers-06.png
+     - assets/images/numbers-07.png
+     - assets/images/numbers-08.png
+     - assets/images/numbers-09.png
+     - assets/images/numbers-10.png
+     - assets/images/numbers-20.png
+     - assets/images/numbers-30.png
+     - assets/images/numbers-40.png
+     - assets/images/numbers-50.png
+     - assets/images/numbers-60.png
+     - assets/images/numbers-70.png
+     - assets/images/numbers-80.png
+     - assets/images/numbers-90.png
+     - assets/images/numbers-100.png     
+     - assets/images/descriptors-bigger.png
+     - assets/images/descriptors-fewer.png
+     - assets/images/descriptors-greater.png
+     - assets/images/descriptors-heavier.png
+     - assets/images/descriptors-height.png
+     - assets/images/descriptors-larger.png
+     - assets/images/descriptors-length.png
+     - assets/images/descriptors-lighter.png
+     - assets/images/descriptors-long.png
+     - assets/images/descriptors-short.png
+     - assets/images/descriptors-smaller.png
+     - assets/images/descriptors-tall.png
+
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
