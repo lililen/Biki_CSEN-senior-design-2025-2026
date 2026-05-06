@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:hive/hive.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:flutter_app/backend/authService.dart';
 import 'dart:math';
 import 'comp_qlist.dart';
 import 'comp_qclass.dart';
 import '../../pages/HomePage.dart';
 import '../../buttons/buttons.dart';
+import '../../buttons/progressBar.dart';
+import '../../backend/hiveService.dart';
 
 //import 'package:flutter/foundation.dart' show kIsWeb;
 import 'dart:js' as js;
@@ -15,6 +20,7 @@ class Comparison extends StatefulWidget{
 }
 
 class _ComparisonState extends State<Comparison>{
+  late String userId;
   late List<Question> shuffledQs;
   int currentQIndex = 0;
   late Question currentQ;
@@ -117,12 +123,20 @@ class _ComparisonState extends State<Comparison>{
     return leftDropped == currentQ.leftAnswer &&
            rightDropped == currentQ.rightAnswer;
   }
-
+/*
   void nextQuestion(){
     setState((){
       if (currentQIndex + 1 >= shuffledQs.length){
         _gameCompleted = true;
-        Future.delayed(Duration(seconds: 2), (){
+
+        final box = await Hive.openBox('scores');
+        await box.add({
+          'userId': userId,
+          'score': score,
+          'activityType': 'comparison',
+        });
+
+        Future.delayed(Duration(seconds: 3), (){
           Navigator.pushReplacement(
             context,
             MaterialPageRoute(builder: (context) => homePage()),
@@ -136,10 +150,81 @@ class _ComparisonState extends State<Comparison>{
       rightDropped = null;
     });
   }
+*/
+/*
+Future<void> nextQuestion() async {
+  setState(() {
+    if (currentQIndex + 1 >= shuffledQs.length){
+      _gameCompleted = true;
+      return;
+    }
+    currentQIndex++;
+    currentQ = shuffledQs[currentQIndex];
+    leftDropped = null;
+    rightDropped = null;
+  });
+
+  if (currentQIndex + 1 >= shuffledQs.length){
+    final box = await Hive.openBox('scores');
+    await box.add({
+      'userId': AuthService.currentUserId,
+      'score': score,
+      'activityType': 'comparison',
+    });
+
+    await Future.delayed(Duration(seconds: 3));
+
+    if (mounted) {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => homePage()),
+      );
+    }
+  }
+}*/
+
+  Future<void> nextQuestion() async {
+    bool isLastQ = (currentQIndex + 1 >= shuffledQs.length);
+
+    if (isLastQ) {
+      double scoreFraction = score / shuffledQs.length;
+
+      await HiveService.addScore(
+        AuthService.currentUserId,
+        'comparison',
+        scoreFraction,
+      );
+
+      setState(() {
+        _gameCompleted = true;
+      });
+
+      await Future.delayed(Duration(seconds: 3));
+
+      if (mounted){
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (context) => homePage()),
+        );
+      }
+    }
+    else{
+      setState((){
+        currentQIndex++;
+        currentQ = shuffledQs[currentQIndex];
+        leftDropped = null;
+        rightDropped = null;
+      });
+    }
+  }
 
   void checkAnswer(){
-    if (_gameCompleted)
+    print("checkAnswer called - gameCompleted: $_gameCompleted");//TEST
+    print("leftDropped: $leftDropped, rightDropped: $rightDropped");//TEST
+    if (_gameCompleted){
+      print("Game already completed, returning");//TEST
       return;
+    }
 
     if (leftDropped != null && rightDropped != null){
       if (isAnswerCorrect){
@@ -148,30 +233,25 @@ class _ComparisonState extends State<Comparison>{
           _isGreen = true;
         });
 
-        Future.delayed(Duration(seconds: 2), (){
+        Future.delayed(Duration(milliseconds: 600), (){
+          print("RIGHT- 600ms delay - calling nextQuestion");//TEST
           setState((){
             _isGreen = false;
           });
-        });
-        nextQuestion();
-        /*Future.delayed(Duration(seconds: 2), (){
           nextQuestion();
-        });*/
+        });
       }
       else{
-        //score--;
         setState((){
           _isRed = true;
         });
-        Future.delayed(Duration(seconds: 2), (){
+        Future.delayed(Duration(milliseconds: 600), (){
+          print("WRONG- 600ms delay - calling nextQuestion");//TEST
           setState((){
             _isRed = false;
           });
-        });
-        /*Future.delayed(Duration(seconds: 2), (){
           nextQuestion();
-        });*/
-        nextQuestion();
+        });
       }
     }
   }
@@ -184,6 +264,15 @@ class _ComparisonState extends State<Comparison>{
           color: const Color(0xFF85C2FB),
           child: Stack(
             children: [
+              Positioned(
+                top: 0,
+                left: 0,
+                right: 0,
+                child: ProgressBar(
+                  current: currentQIndex + 1,
+                  total: shuffledQs.length,
+                ),
+              ),
               Center(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -362,18 +451,23 @@ class _ComparisonState extends State<Comparison>{
               ),
               SizedBox(height: 10),
 
-              buttons(
-                onHome: (){
-                  Navigator.pushReplacement(
-                    context, 
-                    MaterialPageRoute(builder: (context) => homePage()),
-                  );
-                },
-                onSpeak: speakQ,
-                onToggleLanguage: toggleLanguage,
-                onSubmit: checkAnswer,
-                isSpanish: isSpanish,
-                progress: score / numQs,
+              Positioned(
+                bottom: 0,
+                left: 0,
+                right: 0,
+                child: buttons(
+                  onHome: (){
+                    Navigator.pushReplacement(
+                      context, 
+                      MaterialPageRoute(builder: (context) => homePage()),
+                    );
+                  },
+                  onSpeak: speakQ,
+                  onToggleLanguage: toggleLanguage,
+                  onSubmit: checkAnswer,
+                  isSpanish: isSpanish,
+                  progress: score / numQs,
+                ),
               ),
               if (_gameCompleted)
                 //return MaterialApp(
@@ -384,15 +478,14 @@ class _ComparisonState extends State<Comparison>{
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text(
-                              'You completed all the questions!',
+                              'Game Over!',
                               style: TextStyle(fontSize: 24, color: Colors.black),
                             ),
                             SizedBox(height: 20),
                             Text(
-                              'Score: $score / $numQs',
+                              'Score: $score / ${shuffledQs.length}',
                               style: TextStyle(fontSize: 24, color: Colors.black),
                             )
-                            //INCLUDE PROGRESS BAR HERE
                           ],
                         ),
                       ),

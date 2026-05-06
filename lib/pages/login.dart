@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'HomePage.dart';
+import '../backend/authService.dart';
 
 class IndependentLogin extends StatefulWidget {
   const IndependentLogin({super.key});
@@ -54,6 +55,12 @@ class _IndependentLoginState extends State<IndependentLogin> {
       print('valid usernames: $validUsernames');
 
       if(validUsernames.contains(enteredUsername)){
+        final prefs = await SharedPreferences.getInstance();
+
+        await prefs.setBool('isLoggedIn', true);
+        await prefs.setString('currentUser', enteredUsername);
+        await AuthService.loadCurrentUser();
+
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('Loading...')),
         );

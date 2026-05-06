@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../activities/compActivity/comparison.dart';
 import '../activities/drag-game2/game2.dart';
+import 'progress.dart';
 
 class homePage extends StatefulWidget { 
   @override _HomePageState createState() => _HomePageState(); 
@@ -82,7 +83,32 @@ class homePage extends StatefulWidget {
                               fontSize: 20
                             ), 
                           ), 
+                        ),
+                        const Text( 
+                          ' | ', 
+                          style: TextStyle(
+                            color: Colors.white, 
+                            fontSize: 20
+                          ), 
                         ), 
+                        TextButton(
+                          onPressed: () {
+                            Navigator.pushReplacement(
+                            context, 
+                            MaterialPageRoute(
+                              builder: (context) => ProgressPage(),
+                            ),
+                          );
+
+                          },
+                          child: const Text(
+                            'Progress',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 20
+                            ),
+                          ),
+                        ),
                       ], 
                     ), 
                   ),

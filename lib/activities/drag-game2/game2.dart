@@ -8,6 +8,9 @@ import 'dart:math';
 import 'dart:js' as js;
 import '../../pages/HomePage.dart';
 import '../../buttons/buttons.dart';
+import '../../backend/hiveService.dart';
+import '../../backend/authService.dart';
+import '../../buttons/progressBar.dart';
 
 //const String url = 'https://api.ttsmp3.com/v1/';
 
@@ -48,29 +51,43 @@ class _DragGame2State extends State<DragGame2> {
     currentQuestion = shuffledQs[0];
     currentQIndex = 0;
 
-    numQs = shuffledQs.length;
     buildAnswerOptions();
   }
 
-  void nextQuestion(){
-    setState((){
-      if (currentQIndex + 1 >= shuffledQs.length){
-        _gameCompleted = true;
-        Future.delayed(Duration(seconds: 2), (){
-          Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(builder: (context) => homePage()),
-          );
-        });
-        return;
-      }
-      currentQIndex++;
-      currentQuestion = shuffledQs[currentQIndex];
-      draggedAnswer = null;
-      targetColor = null;
+  Future<void> nextQuestion() async{
+    bool isLastQ = (currentQIndex + 1 >= shuffledQs.length);
 
-      buildAnswerOptions();
-    });
+    if (isLastQ){
+      double scoreFraction = score / shuffledQs.length;
+
+      await HiveService.addScore(
+        AuthService.currentUserId,
+        'Word Drag',
+        scoreFraction,
+      );
+
+      setState((){
+        _gameCompleted = true;
+      });
+
+      await Future.delayed(Duration(seconds: 3));
+
+      if (mounted){
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (context) => homePage()),
+        );
+      }
+    }
+    else{
+      setState((){
+        currentQIndex++;
+        currentQuestion = shuffledQs[currentQIndex];
+        draggedAnswer = null;
+        targetColor = null;
+        buildAnswerOptions();
+      });
+    }
   }
 
   void buildAnswerOptions(){
@@ -228,6 +245,15 @@ class _DragGame2State extends State<DragGame2> {
           
             child: Stack(
               children: [
+                Positioned(
+                top: 0,
+                left: 0,
+                right: 0,
+                child: ProgressBar(
+                  current: currentQIndex + 1,
+                  total: shuffledQs.length,
+                ),
+              ),
                 Center(
                 //child: SingleChildScrollView(
                   child: Column(
@@ -338,7 +364,11 @@ class _DragGame2State extends State<DragGame2> {
                     ],
                   ),
                 ),
-                      buttons(
+                Positioned(
+                  bottom: 0,
+                  left: 0,
+                  right: 0,
+                  child: buttons(
                         onHome: () {
                           Navigator.pushReplacement(
                             context,
@@ -349,9 +379,9 @@ class _DragGame2State extends State<DragGame2> {
                         onToggleLanguage: toggleLanguage,
                         onSubmit: checkAnswer,
                         isSpanish: isSpanish,
-                        progress: score / numQs,
                       ),
-                      const SizedBox(height: 10),
+                ),
+                      //const SizedBox(height: 10),
 
                       if (_gameCompleted)
                         Container(
@@ -361,7 +391,7 @@ class _DragGame2State extends State<DragGame2> {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   Text(
-                                    'You completed all the questions!',
+                                    'Game Over!',
                                     style: TextStyle(fontSize: 24, color: Colors.black),
                                   ),
                                   SizedBox(height: 20),

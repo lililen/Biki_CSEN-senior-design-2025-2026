@@ -32,8 +32,8 @@ class buttons extends StatelessWidget{
                 onTap: onHome,
                 child: Image.asset(
                   'assets/images/homeBUtton.png',
-                  width: 90,
-                  height: 90,
+                  width: 80,
+                  height: 80,
                 ),
               ),
               const SizedBox(width: 20),
@@ -41,8 +41,8 @@ class buttons extends StatelessWidget{
                 onTap: onSpeak,
                 child: Image.asset(
                   'assets/images/speakButton.png',
-                  width: 90,
-                  height: 90,
+                  width: 80,
+                  height: 80,
                 ),
               ),
               const SizedBox(width: 20),
@@ -52,13 +52,13 @@ class buttons extends StatelessWidget{
                   isSpanish
                     ? 'assets/images/spanishButton.png'
                     : 'assets/images/englishButton.png',
-                  width: 90,
-                  height: 90,
+                  width: 80,
+                  height: 80,
                 ),
               ),
             ],
           ),
-
+          /*
               if (progress != null)
                 //const SizedBox(width: 20),
                 //Center(
@@ -71,7 +71,7 @@ class buttons extends StatelessWidget{
                       valueColor: AlwaysStoppedAnimation<Color>(Colors.green),
                     ),
                   ),
-                //),
+                //),*/
           ElevatedButton(
             onPressed: onSubmit,
             style: ElevatedButton.styleFrom(
