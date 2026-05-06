@@ -116,6 +116,7 @@ class _HomePageState extends State<homePage> {
         _largeSquareButton('Write Math', () {
           Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => MathHandwritingPage()));
         }),
+        const SizedBox(width: 80),
         _largeSquareButton('Word Drag', () {
           Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => DragGame2()));
         }),
