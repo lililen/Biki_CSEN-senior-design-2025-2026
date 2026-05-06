@@ -15,6 +15,7 @@ class _ProgressPageState extends State<ProgressPage>{
   bool isLoading = true;
   double comparisonProgress = 0.0;
   double wordDragProgress = 0.0;
+  double writeMathProgress = 0.0;
 
   @override
   void initState(){
@@ -23,8 +24,6 @@ class _ProgressPageState extends State<ProgressPage>{
   }
 
   Future<void> loadUserAndProgress() async{
-    //final prefs = await SharedPreferences.getInstance();
-    //await AuthService.loadCurrentUser();
     setState((){
       //username = AuthService.currentUserId;
       isLoading = false;
@@ -37,10 +36,12 @@ class _ProgressPageState extends State<ProgressPage>{
     if (userProgress != null){
       double avgComp = userProgress.avg('comparison');
       double avgWordDrag = userProgress.avg('Word Drag');
+      //double avgWriteMath = userProgress.avg('Write Math');
       setState((){
         username = AuthService.currentUserId;
         comparisonProgress = avgComp;
         wordDragProgress = avgWordDrag;
+        //writeMathProgress = avgWriteMath;
         isLoading = false;
       });
     }
@@ -49,6 +50,7 @@ class _ProgressPageState extends State<ProgressPage>{
         username = AuthService.currentUserId;
         comparisonProgress = 0.0;
         wordDragProgress = 0.0;
+        writeMathProgress = 0.0;
         isLoading = false;
       });
     }
@@ -57,99 +59,63 @@ class _ProgressPageState extends State<ProgressPage>{
   @override 
   Widget build(BuildContext context){
     return Scaffold(
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        actions: [
-          Row(
-            mainAxisSize: MainAxisSize.min,
+      backgroundColor: const Color(0xFF85C2FB),
+      body: Stack(
+        children: [
+          Column(
             children: [
-              TextButton(
-                onPressed: (){
-                  Navigator.pushReplacement(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => homePage(),
+              Padding(
+                padding: EdgeInsets.only(top: 20, bottom: 50),
+                child: Center(
+                  child: Text(
+                    "$username's progress",
+                    style: const TextStyle(
+                      fontSize: 26,
+                      fontWeight: FontWeight.bold,
                     ),
-                  );
-                },
-                child: Text(
-                  'Activities',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 20
                   ),
                 ),
               ),
-              const Text(
-                '|',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 20
-                ),
-              ),
-              TextButton(
-                onPressed: null,
-                child: Text(
-                  'Flashcards',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 20
-                  ),
-                ),
-              ),
-              const Text(
-                '|',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 20
-                ),
-              ),
-              TextButton(
-                onPressed: null,
-                child: Text(
-                  'Progress',
-                  style: TextStyle(
-                    color: Color(0xFFFFEDB2),
-                    fontSize: 20
-                  ),
+              Expanded(
+                child: GridView.count(
+                  crossAxisCount: 2,
+                  padding: const EdgeInsets.all(20),
+                  physics: const NeverScrollableScrollPhysics(),
+                  children: [
+                    ProgressCircle(
+                      progress: comparisonProgress, 
+                      activityName: "Comparison"
+                    ),
+                    ProgressCircle(
+                      progress: wordDragProgress,
+                      activityName: "Word Drag"
+                    ),
+                    ProgressCircle(
+                      progress: 0.0,
+                      activityName: "Write Math"
+                    ),
+                  ],
                 ),
               ),
             ],
           ),
-        ],
-      ),
-      backgroundColor: const Color(0xFF85C2FB),
-      body: Column(
-        children: [
-          Padding(
-            padding: EdgeInsets.only(top: 50, bottom: 20),
-            child: Center(
-              child: Text(
-                "$username's progress",
-                style: const TextStyle(
-                  fontSize: 26,
-                  fontWeight: FontWeight.bold,
-                ),
+          Positioned(
+            bottom: 20,
+            left: 20,
+            child: GestureDetector(
+              onTap: (){
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => homePage(),
+                  ),
+                );
+              },
+              child: Image.asset(
+                'assets/images/homeButton.png',
+                width: 80,
+                height: 80,
               ),
-            ),
-          ),
-          Expanded(
-            child: GridView.count(
-              crossAxisCount: 2,
-              padding: const EdgeInsets.all(20),
-              physics: const NeverScrollableScrollPhysics(),
-              children: [
-                ProgressCircle(
-                  progress: comparisonProgress, 
-                  activityName: "Comparison"
-                ),
-                ProgressCircle(
-                  progress: wordDragProgress,
-                  activityName: "Word Drag"
-                ),
-              ],
             ),
           ),
         ],

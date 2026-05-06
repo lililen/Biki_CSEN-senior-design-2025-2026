@@ -19,11 +19,11 @@ class ProgressCircle extends StatelessWidget{
           alignment: Alignment.center,
           children: [
             SizedBox(
-              width: 150,
-              height: 150,
+              width: 200,
+              height: 200,
               child: CircularProgressIndicator(
                 value: progress,
-                strokeWidth: 8,
+                strokeWidth: 10,
                 backgroundColor: Colors.white.withOpacity(0.3),
                 valueColor: AlwaysStoppedAnimation<Color>( 
                   Color(0xFF5CFF5C),
@@ -33,7 +33,7 @@ class ProgressCircle extends StatelessWidget{
             Text(
               "${(progress * 100).round()}%",
               style: TextStyle(
-                fontSize: 18,
+                fontSize: 25,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -44,7 +44,7 @@ class ProgressCircle extends StatelessWidget{
         Text(
           activityName,
           style: TextStyle(
-            fontSize: 18,
+            fontSize: 25,
             fontWeight: FontWeight.w500,
           ),
         ),

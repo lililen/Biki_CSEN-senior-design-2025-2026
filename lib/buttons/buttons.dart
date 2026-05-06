@@ -31,7 +31,7 @@ class buttons extends StatelessWidget{
               GestureDetector(
                 onTap: onHome,
                 child: Image.asset(
-                  'assets/images/homeBUtton.png',
+                  'assets/images/homeButton.png',
                   width: 80,
                   height: 80,
                 ),
