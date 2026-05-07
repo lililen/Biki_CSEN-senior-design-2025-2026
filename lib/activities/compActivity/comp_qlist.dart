@@ -1,6 +1,7 @@
 import 'comp_qclass.dart';
 
 final List <Question> questions = [
+  /*
   Question(
     question: 'assets/images/vocab_more.png',
     spanishQ: 'es más que',
@@ -15,7 +16,7 @@ final List <Question> questions = [
       'assets/images/flower1.png',
       'assets/images/bouquet.png',
     ],
-  ),
+  ),*/
 
   Question(
     question: 'assets/images/vocab_heavier.png',
@@ -33,7 +34,7 @@ final List <Question> questions = [
       'assets/images/ladybug.png',
     ],
   ),
-
+/*
   Question(
     question: 'assets/images/vocab_longer.png',
     spanishQ: 'es más largo que',
@@ -49,7 +50,7 @@ final List <Question> questions = [
       'assets/images/caterpillar.png',
       'assets/images/snail.png',
     ],
-  ),
+  ),*/
 /*
   Question(
     question: 'assets/images/vocab_under.png',
@@ -65,6 +66,7 @@ final List <Question> questions = [
     ],
   ),
 */
+/*
   Question(
     question: 'assets/images/vocab_smaller.png',
     spanishQ: 'es más pequeño que',
@@ -80,7 +82,7 @@ final List <Question> questions = [
       'assets/images/butterfly.png',
       'assets/images/ladybug.png',
     ],
-  ),
+  ),*/
 /*
   Question(
     question: 'assets/images/vocab_shorter.png'
@@ -284,6 +286,7 @@ final List <Question> questions = [
     ],
   ),
 */
+/*
   Question(
     question: 'assets/images/vocab_above.png',
     spanishQ: 'está arriba de',
@@ -299,8 +302,8 @@ final List <Question> questions = [
       'assets/images/flower1.png',
       'assets/images/ladybug.png',
     ],
-  ),
-
+  ),*/
+/*
   Question(
     question: 'assets/images/vocab_taller.png',
     spanishQ: 'es más alto que',
@@ -315,6 +318,6 @@ final List <Question> questions = [
       'assets/images/short_flower.png',
       'assets/images/tall_flower.png',
     ],
-  ),
+  ),*/
 
 ];
