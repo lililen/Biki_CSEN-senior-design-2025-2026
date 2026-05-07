@@ -100,7 +100,7 @@ class _FlashcardPageState extends State<FlashcardPage> {
     }
   }
 
-  // Web Speech
+  // Web Speech — same as flashcard_page.dart (works via index.html JS globals)
   void listenOnce() {
     if (current == null) return;
 
@@ -114,7 +114,6 @@ class _FlashcardPageState extends State<FlashcardPage> {
   void speak(String text) {
     js.context.callMethod("speakText", [text]);
   }
-
 
   @override
   void dispose() {

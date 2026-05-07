@@ -33,6 +33,37 @@
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
+  <script>
+    function speakText(text) {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function startListening(callbackName) {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        console.error("Speech recognition not supported in this browser.");
+        return;
+      }
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'en-US';
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+      recognition.onresult = function(event) {
+        const transcript = event.results[0][0].transcript;
+        if (window[callbackName]) {
+          window[callbackName](transcript);
+        }
+      };
+      recognition.onerror = function(event) {
+        console.error("Speech recognition error:", event.error);
+      };
+      recognition.start();
+    }
+  </script>
+
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
