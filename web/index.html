@@ -64,6 +64,18 @@
     }
   </script>
 
+  <!-- Tesseract.js: on-device OCR for handwriting validation -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script>
+    // Thin wrapper called from Dart via dart:js_interop.
+    // Returns a Promise<string> with the raw recognized text (or '' on error).
+    function callTesseract(dataUrl) {
+      if (typeof Tesseract === 'undefined') return Promise.resolve('');
+      return Tesseract.recognize(dataUrl, 'eng', { logger: function() {} })
+        .then(function(r) { return r.data.text; })
+        .catch(function() { return ''; });
+    }
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

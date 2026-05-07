@@ -1,8 +1,10 @@
 import 'dart:math';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
-import '/pages/HomePage.dart'; 
+import '/pages/HomePage.dart';
 import 'package:flutter/material.dart';
+// On web: Tesseract.js via dart:html/dart:js; on other platforms: stub returns null.
+import 'hw_ocr_stub.dart' if (dart.library.html) 'hw_ocr_web.dart';
 
 
 // MathHandwritingPage
@@ -87,14 +89,22 @@ Future<Uint8List> _renderToPixels(List<Stroke> strokes, int w, int h) async {
   return bd!.buffer.asUint8List();
 }
 
+// Normalise common OCR misrecognitions of digits so the regex has a better chance.
+String _normalizeOcr(String text) => text
+    .replaceAll(RegExp(r'\s'), '')
+    .replaceAll('O', '0').replaceAll('o', '0')
+    .replaceAll('l', '1').replaceAll('I', '1').replaceAll('|', '1')
+    .replaceAll('S', '5').replaceAll('Z', '2')
+    .replaceAll('G', '6').replaceAll('B', '8')
+    .replaceAll('g', '9').replaceAll('q', '9');
+
 class _Seg { final int x1, x2; _Seg(this.x1, this.x2); int get w => x2 - x1; }
 
-List<_Seg> _findSegs(Uint8List rgba, int width, int height) {
+List<_Seg> _findSegs(Uint8List rgba, int width, int height, {int minGap = 28, int minW = 8}) {
   final cols = List<bool>.filled(width, false);
   for (int x = 0; x < width; x++)
     for (int y = 0; y < height; y++)
       if (rgba[(y * width + x) * 4] > 30) { cols[x] = true; break; }
-  const minGap = 28, minW = 8;
   final segs = <_Seg>[];
   int start = -1;
   for (int x = 0; x <= width; x++) {
@@ -115,12 +125,19 @@ List<_Seg> _findSegs(Uint8List rgba, int width, int height) {
 
 Future<({bool ok, String? msg})> _checkExpression(
     List<Stroke> strokes, Round r, int cw, int ch) async {
+  // Stage 1: quick geometry check — did the student draw enough across the canvas?
   final rgba = await _renderToPixels(strokes, cw, ch);
   final segs = _findSegs(rgba, cw, ch);
   final spread = segs.isNotEmpty ? (segs.last.x2 - segs.first.x1) / cw : 0.0;
-  if (segs.length < 3 || spread < 0.30) {
+  final expectedChars = r.a.toString().length + 1 + r.b.toString().length + 2;
+  final minSegs = (expectedChars - 1).clamp(4, 20);
+  if (segs.length < minSegs || spread < 0.40) {
     return (ok: false, msg: 'Draw the full expression across the box: ${r.a} ${r.op} ${r.b} = ?');
   }
+
+  // Geometry alone validates the expression phase. OCR for multi-character
+  // handwritten expressions produces too many false negatives (e.g. '3' read as
+  // '8') to be useful here. The answer phase uses OCR on the simpler single-number draw.
   return (ok: true, msg: null);
 }
 
@@ -240,7 +257,7 @@ class _MathHandwritingPageState extends State<MathHandwritingPage> {
   }
 
   // 'Confirm drawing' button logic
-  void _confirmDrawing() {
+  Future<void> _confirmDrawing() async {
     final round = _rounds[_cur];
     if (!_drawnAnswer) {
       setState(() => _hintMsg = 'Draw the number ${_tappedAnswer ?? round.result} first!');
@@ -253,6 +270,34 @@ class _MathHandwritingPageState extends State<MathHandwritingPage> {
     if (_tries >= 3) { _next(); return; }
 
     if (_tappedAnswer == round.result) {
+      setState(() { _busy = true; _hintMsg = null; });
+
+      // Stage 1: segment count — catches single digit drawn for a two-digit answer.
+      final rgba = await _renderToPixels(_strokes, _cw, _ch);
+      if (!mounted) return;
+      final segs = _findSegs(rgba, _cw, _ch, minGap: 15, minW: 6);
+      final expectedDigits = round.result.toString().length; // 1 for 0–9, 2 for 10–20
+      if (segs.length < expectedDigits) {
+        setState(() { _busy = false; _hintMsg = 'Make sure to draw all digits of ${round.result} clearly!'; });
+        return;
+      }
+
+      // Stage 2: OCR — catches same-digit-count wrong numbers (e.g. "12" drawn for answer "11").
+      // Only reject if OCR confidently reads a specific different number.
+      final pointGroups = _strokes.map((s) => s.points).toList();
+      final rawText = await recognizeHandwriting(pointGroups, _cw, _ch);
+      if (!mounted) return;
+      setState(() => _busy = false);
+
+      if (rawText != null && rawText.trim().isNotEmpty) {
+        final normalized = _normalizeOcr(rawText);
+        final parsed = int.tryParse(normalized);
+        if (parsed != null && parsed != round.result) {
+          setState(() => _hintMsg = 'You drew $parsed — the answer is ${round.result}. Try again!');
+          return;
+        }
+      }
+
       // Both tap and drawing confirmed -> correct!
       setState(() { _okMsg = 'Correct! ${round.a} ${round.op} ${round.b} = ${round.result} ✓'; _hintMsg = null; });
       Future.delayed(const Duration(milliseconds: 1300), () { if (mounted) _next(); });
@@ -471,8 +516,8 @@ class _MathHandwritingPageState extends State<MathHandwritingPage> {
                 )),
                 const SizedBox(width: 8),
                 Expanded(child: _pBtn(
-                  'Confirm ✓',
-                  (_tappedAnswer != null && _drawnAnswer) ? _confirmDrawing : null,
+                  _busy ? 'Checking…' : 'Confirm ✓',
+                  (_tappedAnswer != null && _drawnAnswer && !_busy) ? () { _confirmDrawing(); } : null,
                 )),
               ]),
               const SizedBox(height: 16),
