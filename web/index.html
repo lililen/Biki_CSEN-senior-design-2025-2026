@@ -67,8 +67,12 @@
   <!-- Tesseract.js: on-device OCR for handwriting validation -->
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <script>
-    // Thin wrapper called from Dart via dart:js_interop.
-    // Returns a Promise<string> with the raw recognized text (or '' on error).
+    // Simple one-shot API — no persistent worker needed.
+    // The worker-based approach with setParameters() silently fails to load in
+    // many browser environments (cross-origin worker restrictions, CDN issues),
+    // returning '' and bypassing validation. The simple recognize() call is more
+    // reliable. False digit misreads (e.g. '3' → 'B' → '8') are handled on the
+    // Dart side via _normalizeOcr() + the "both operands wrong" heuristic.
     function callTesseract(dataUrl) {
       if (typeof Tesseract === 'undefined') return Promise.resolve('');
       return Tesseract.recognize(dataUrl, 'eng', { logger: function() {} })

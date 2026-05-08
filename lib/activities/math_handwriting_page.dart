@@ -135,10 +135,34 @@ Future<({bool ok, String? msg})> _checkExpression(
     return (ok: false, msg: 'Draw the full expression across the box: ${r.a} ${r.op} ${r.b} = ?');
   }
 
-  // Geometry alone validates the expression phase. OCR for multi-character
-  // handwritten expressions produces too many false negatives (e.g. '3' read as
-  // '8') to be useful here. The answer phase uses OCR on the simpler single-number draw.
-  return (ok: true, msg: null);
+  // Stage 2: OCR via Tesseract.js simple API. Only reject when BOTH operands are
+  // clearly wrong; a single mismatch is treated as OCR noise (e.g. '3' → 'B' → '8').
+  try {
+    final pointGroups = strokes.map((s) => s.points).toList();
+    final rawText = await recognizeHandwriting(pointGroups, cw, ch);
+    // null or empty → OCR unavailable / model still loading → pass through.
+    if (rawText == null || rawText.trim().isEmpty) return (ok: true, msg: null);
+
+    final normalized = _normalizeOcr(rawText);
+    final escapedOp = RegExp.escape(r.op); // '+' → '\+', '-' → '\-'
+    final match = RegExp('(\\d+)$escapedOp(\\d+)').firstMatch(normalized);
+
+    // No clear pattern extracted → pass through.
+    if (match == null) return (ok: true, msg: null);
+
+    final writtenA = int.tryParse(match.group(1) ?? '');
+    final writtenB = int.tryParse(match.group(2) ?? '');
+    final aWrong = writtenA != null && writtenA != r.a;
+    final bWrong = writtenB != null && writtenB != r.b;
+    // Require BOTH operands to be wrong before rejecting. A single wrong digit
+    // is more likely an OCR misread of a correctly-written character.
+    if (aWrong && bWrong) {
+      return (ok: false, msg: 'That\'s not right — write: ${r.a} ${r.op} ${r.b} = ?');
+    }
+    return (ok: true, msg: null);
+  } catch (_) {
+    return (ok: true, msg: null);
+  }
 }
 
 // Page
