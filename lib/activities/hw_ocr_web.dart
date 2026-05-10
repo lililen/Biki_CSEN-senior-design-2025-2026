@@ -4,21 +4,20 @@ import 'dart:js_interop';
 // ignore: avoid_web_libraries_in_flutter
 import 'dart:html' as html;
 
-// Calls the callTesseract() wrapper defined in web/index.html.
-// Returns a JS Promise that resolves to the recognized text string.
+// Calls the JS wrappers defined in web/index.html.
 @JS('callTesseract')
 external JSPromise<JSString> _callTesseract(JSString dataUrl);
 
-/// Draws [pointGroups] as black strokes on a white HTML canvas (2× size for
-/// better OCR accuracy), passes it to Tesseract.js, and returns the raw
-/// recognized text, or null if recognition fails.
-Future<String?> recognizeHandwriting(
-    List<List<Offset>> pointGroups, int w, int h) async {
+@JS('callTesseractAnswer')
+external JSPromise<JSString> _callTesseractAnswer(JSString dataUrl);
+
+/// Renders [pointGroups] as black strokes on a white HTML canvas (2× scale)
+/// and returns the data-URL PNG ready for Tesseract.
+String _drawToDataUrl(List<List<Offset>> pointGroups, int w, int h) {
   const scale = 2;
   final canvas = html.CanvasElement(width: w * scale, height: h * scale);
   final ctx = canvas.context2D;
 
-  // White background — Tesseract works best with dark ink on light paper.
   ctx.fillStyle = 'white';
   ctx.fillRect(0, 0, w * scale, h * scale);
 
@@ -44,10 +43,27 @@ Future<String?> recognizeHandwriting(
     }
   }
 
-  final dataUrl = canvas.toDataUrl('image/png');
+  return canvas.toDataUrl('image/png');
+}
 
+/// General OCR — used for expression validation.
+Future<String?> recognizeHandwriting(
+    List<List<Offset>> pointGroups, int w, int h) async {
+  final dataUrl = _drawToDataUrl(pointGroups, w, h);
   try {
     final jsResult = await _callTesseract(dataUrl.toJS).toDart;
+    return jsResult.toDart;
+  } catch (_) {
+    return null;
+  }
+}
+
+/// Digit-focused OCR (PSM 8 + whitelist) — used for answer validation.
+Future<String?> recognizeHandwritingAnswer(
+    List<List<Offset>> pointGroups, int w, int h) async {
+  final dataUrl = _drawToDataUrl(pointGroups, w, h);
+  try {
+    final jsResult = await _callTesseractAnswer(dataUrl.toJS).toDart;
     return jsResult.toDart;
   } catch (_) {
     return null;

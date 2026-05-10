@@ -306,19 +306,24 @@ class _MathHandwritingPageState extends State<MathHandwritingPage> {
         return;
       }
 
-      // Stage 2: OCR — catches same-digit-count wrong numbers (e.g. "12" drawn for answer "11").
-      // Only reject if OCR confidently reads a specific different number.
+      // Stage 2: OCR — catches wrong numbers (e.g. "2" drawn for answer "3").
+      // Uses digit-focused OCR (PSM 8 + whitelist) for better single-digit accuracy.
+      // Extracts any digit sequence from OCR output; only rejects if a specific
+      // different number is confidently read.
       final pointGroups = _strokes.map((s) => s.points).toList();
-      final rawText = await recognizeHandwriting(pointGroups, _cw, _ch);
+      final rawText = await recognizeHandwritingAnswer(pointGroups, _cw, _ch);
       if (!mounted) return;
       setState(() => _busy = false);
 
       if (rawText != null && rawText.trim().isNotEmpty) {
         final normalized = _normalizeOcr(rawText);
-        final parsed = int.tryParse(normalized);
-        if (parsed != null && parsed != round.result) {
-          setState(() => _hintMsg = 'You drew $parsed — the answer is ${round.result}. Try again!');
-          return;
+        final match = RegExp(r'\d+').firstMatch(normalized);
+        if (match != null) {
+          final parsed = int.tryParse(match.group(0)!);
+          if (parsed != null && parsed != round.result) {
+            setState(() => _hintMsg = 'You drew $parsed — the answer is ${round.result}. Try again!');
+            return;
+          }
         }
       }
 

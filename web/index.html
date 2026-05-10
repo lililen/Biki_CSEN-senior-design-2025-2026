@@ -67,17 +67,39 @@
   <!-- Tesseract.js: on-device OCR for handwriting validation -->
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <script>
-    // Simple one-shot API — no persistent worker needed.
-    // The worker-based approach with setParameters() silently fails to load in
-    // many browser environments (cross-origin worker restrictions, CDN issues),
-    // returning '' and bypassing validation. The simple recognize() call is more
-    // reliable. False digit misreads (e.g. '3' → 'B' → '8') are handled on the
-    // Dart side via _normalizeOcr() + the "both operands wrong" heuristic.
+    // Simple one-shot API for expression OCR (multi-character, default PSM).
+    // False digit misreads (e.g. '3' → 'B' → '8') are handled on the Dart side
+    // via _normalizeOcr() + the "both operands wrong" heuristic.
     function callTesseract(dataUrl) {
       if (typeof Tesseract === 'undefined') return Promise.resolve('');
       return Tesseract.recognize(dataUrl, 'eng', { logger: function() {} })
         .then(function(r) { return r.data.text; })
         .catch(function() { return ''; });
+    }
+
+    // Answer OCR: uses PSM 8 (single word) + digit whitelist for better single-
+    // digit / small-number recognition. Falls back to the simple API on failure.
+    function callTesseractAnswer(dataUrl) {
+      if (typeof Tesseract === 'undefined') return Promise.resolve('');
+      var worker;
+      return Tesseract.createWorker('eng').then(function(w) {
+        worker = w;
+        return worker.setParameters({
+          tessedit_char_whitelist: '0123456789',
+          tessedit_pageseg_mode: '8'
+        });
+      }).then(function() {
+        return worker.recognize(dataUrl);
+      }).then(function(r) {
+        var text = r.data.text;
+        return worker.terminate().then(function() { return text; });
+      }).catch(function() {
+        if (worker) worker.terminate().catch(function() {});
+        // Fall back to simple API (no whitelist) so caller still gets a result.
+        return Tesseract.recognize(dataUrl, 'eng', { logger: function() {} })
+          .then(function(r) { return r.data.text; })
+          .catch(function() { return ''; });
+      });
     }
   </script>
   <script src="flutter_bootstrap.js" async></script>
