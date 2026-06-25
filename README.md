@@ -2,6 +2,11 @@
 
 Biki is a Flutter-based educational app built as a senior design project (2025–2026) at CSEN. It helps early learners (kindergarten level) practice math vocabulary, spatial concepts, and arithmetic through interactive flashcards and handwriting activities.
 
+
+## Google Drive Files:
+
+https://drive.google.com/drive/folders/1ko7Et0QJHD2HacPrWP97nLsgNQ73GQ6y?usp=sharing
+
 ---
 
 ## Features
